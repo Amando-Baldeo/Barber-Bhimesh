@@ -1,0 +1,247 @@
+/* 1. GLOBAL RESET & BASE STYLES */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  /* Dark background setup */
+  background-image: url('background.jpg'); 
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-color: #1a1a1a; /* Fallback color */
+  color: #333;
+  line-height: 1.6;
+}
+
+/* 2. HEADER & LOGO */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  background-color: #000000; 
+  padding: 15px 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+  height: 85px; 
+  width: 85px; 
+  margin-right: 15px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 4px solid #ffffff;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+h1 {
+  font-size: 28px;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* 3. LAYOUT (GRID/CONTAINERS) */
+.card-row {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  flex: 1;
+  min-width: 350px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  position: relative; /* Needed for absolute positioning of report buttons */
+}
+
+/* 4. FORM ELEMENTS */
+h2 { 
+    color: #088178; /* Deep Teal */
+    border-bottom: 2px solid #f0f0f0;
+    margin-top: 0;
+    font-size: 20px;
+    padding-bottom: 10px; 
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #333;
+  font-size: 15px;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #088178;
+}
+
+/* 5. BUTTONS */
+button { 
+    width: 100%;
+    padding: 12px;
+    background: #088178; 
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px 0;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #066a62;
+}
+
+.secondary-btn {
+  background: #6c757d;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.secondary-btn:hover {
+  background: #5a6268;
+}
+
+/* Green Report Button */
+.report-btn { 
+  position: absolute; 
+  top: 20px; 
+  right: 20px; 
+  width: auto;
+  margin: 0; 
+  padding: 8px 16px;
+  font-size: 13px;
+  background: linear-gradient(135deg, #28a745, #1e7e34); 
+  box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.report-btn:hover { 
+  background: linear-gradient(135deg, #1e7e34, #1c7430);
+  transform: translateY(-1px);
+}
+
+/* 6. LISTS & ITEMS */
+.list-wrapper {
+  max-height: 400px; /* Reverted to dynamic height */
+  overflow-y: auto;  /* Reverted to show scrollbar only when needed */
+  padding-right: 5px;
+}
+
+
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  color: #000;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 8px; 
+  border-left: 5px solid #088178;
+}
+
+/* Action buttons container */
+/* Container for product actions */
+li div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Delete (close) button */
+.delete-btn {
+  background: none;
+  border: 1px solid #e74c3c;
+  color: #e74c3c;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  transition: all 0.2s ease;
+}
+.delete-btn:hover {
+  background: #e74c3c;
+  color: #fff;
+}
+
+/* Print button */
+.print-btn {
+  background: none;
+  border: 1px solid #088178;
+  color: #088178;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  transition: all 0.2s ease;
+}
+.print-btn:hover {
+  background: #088178;
+  color: #fff;
+}
+
+/* 7. FOOTERS & FILTERS */
+.filter-section {
+  margin-top: 20px;
+  padding: 15px;
+  background: #eef2f7;
+  border-radius: 8px;
+}
+
+.total-sales {
+  color: #088178;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: right;
+  padding-top: 15px;
+  border-top: 2px solid #eee;
+}
+
+/* 8. RESPONSIVENESS */
+@media (max-width: 768px) {
+  .card-row {
+    flex-direction: column;
+  }
+  .card {
+    min-width: 100%;
+  }
+  .report-btn {
+    position: static;
+    width: 100%;
+    margin-bottom: 10px;
+    justify-content: center;
+  }
+}

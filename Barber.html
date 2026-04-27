@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>King & Queen Inventory</title>
+  <link rel="shorcut icon" type="image/jpeg" href="logo1.jpeg" >
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+    
+  <div class="header">
+    <img src="logo1.jpeg" alt="Salon Logo" class="logo">
+    <h1>King & Queen Unisex Salon</h1> 
+
+  </div>
+
+  <div class="card-row">
+    <!-- Inventory Section -->
+    <div class="card">
+      <div class="top">
+        <h2>Inventory Control</h2>
+        <!-- Reverted to a generic download button -->
+        <button onclick="downloadInventoryReport()" class="report-btn">📥 Report</button>
+        <input id="name" placeholder="Product name">
+        <input id="quantity" type="number" placeholder="Quantity">
+        <button onclick="addProduct()">Add Product</button>
+        <button onclick="clearProducts()" class="secondary-btn">Clear All Products</button>
+      </div>
+      <div class="list-wrapper">
+        <ul id="productList"></ul>
+      </div>
+    </div>
+
+    <!-- Product Pricing Section -->
+<div class="card">
+  <div class="top">
+    <h2>Product Pricing</h2>
+    <button onclick="downloadProductReport()" class="report-btn">📥 Report</button>
+    
+    <input id="productName" placeholder="Product name">
+    <input id="buyPrice" type="number" placeholder="Purchase Price (MUR)">
+    <input id="sellPrice" type="number" placeholder="Selling Price (MUR)">
+    
+    <button onclick="addProductPricing()">Save Product</button>
+    <button onclick="clearProductPricing()" class="secondary-btn">Clear All</button>
+  </div>
+
+  <div class="list-wrapper">
+    <ul id="productPricingList"></ul>
+    <div class="total-profit">Total Profit: MUR 0.00</div>
+  </div>
+</div>
+
+
+    <!-- Sales Section -->
+    <div class="card">
+      <div class="top">
+        <h2>Sales & Services</h2>
+        <button onclick="downloadSalesReport()" class="report-btn">📥 Report</button>
+        
+        <input id="customerName" placeholder="Customer name">
+        <select id="service">
+          <option value="">Select service</option>
+          <option value="Normal Haircut">Normal Haircut</option>
+          <option value="Fade Haircut">Fade Haircut</option>
+          <option value="Fade Haircut + Beard">Fade Haircut + Beard</option>
+          <option value="Fade Haircut + Shave">Fade Haircut + Shave</option>
+          <option value="Haircut + Shave">Haircut + Shave</option>
+          <option value="Haircut + Beard">Haircut + Beard</option>
+          <option value="Shave">Shave</option>
+          <option value="Only Colouring">Only Colouring</option>
+          <option value="Haircut + Colouring">Haircut + Colouring</option>
+          <option value="Hair + Beard + Colouring">Hair + Beard + Colouring</option>
+          <option value="Beard Trim + Shave">Beard Trim + Shave</option>
+        </select>
+
+        <input type="text" id="phone" placeholder="Phone Number" />
+        <input id="price" type="number" placeholder="Price (MUR)">
+        
+        
+        <button onclick="addCustomer()">Save Sale</button>
+        <button onclick="clearCustomers()" class="secondary-btn">Clear All Sales</button>
+
+      </div>
+
+      <div class="filter-section">
+        <label for="dateFilter">Filter Sales by Date:</label>
+        <input type="date" id="dateFilter" onchange="renderCustomers()">
+      </div>
+
+      <div class="list-wrapper">
+        <ul id="customerList"></ul>
+        <div class="total-sales">Total Sales: MUR 0.00</div>
+        <p class="customer-count">Number of Customers: 0</p>
+      </div>
+    </div>
+  </div>
+  <script src="app.js">
+
+  </script>
+</body>
+</html>
